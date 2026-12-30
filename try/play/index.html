@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.4.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.5.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
 <header>
   <div class="brand"><img src="/laparo-lab-play/logo.svg" width="31" alt=""><strong>Laparo<span>Lab</span></strong></div>
-  <h1><button id="scenes" aria-haspopup="dialog" title="切换场景"><span>腹腔镜胆囊切除术</span><b>切换场景</b><i data-i="ChevronDown"></i></button></h1>
+  <h1><button id="scenes" aria-haspopup="dialog" title="病例库"><span>腹腔镜胆囊切除术</span><b>病例库</b><i data-i="ChevronDown"></i></button></h1>
   <div class="spacer"></div>
   <label class="modeSelect">
     <i data-i="Keyboard"></i>
@@ -40,7 +40,10 @@
     <h2 id="phaseName">暴露胆囊</h2>
     <div id="segments"></div>
   </section>
-  <div class="hud" id="timer"><i data-i="Timer"></i><time>00:00</time></div>
+  <section id="reaction" class="hud" hidden>
+    <div id="statusLine"></div><div id="band"><i></i></div><div id="amount"></div>
+  </section>
+  <div class="hud" id="timer"><button id="challenge">模拟穿破</button><i data-i="Timer"></i><time>00:00</time></div>
   <section id="monitor" class="hud" hidden>
     <label for="rate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-7 4 14 3-10 2 3h4"/></svg>模拟心率</label>
     <output id="bpm" for="rate"></output>
@@ -112,9 +115,10 @@
   </div>
 </footer>
 <dialog id="library">
-  <div class="row"><h2>切换场景</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <div id="filters" role="group" aria-label="按术式筛选"></div>
   <div id="cards"></div>
-  <small>切换后从新场景的第一阶段开始，摄像头将关闭。所有场景均为交互演示，不用于临床指导。</small>
+  <small>切换病例将关闭摄像头。仅模拟局部操作与定性反馈，省略完整手术流程，不能用于临床指导或能力认证。</small>
 </dialog>
 <dialog id="manual">
   <div class="row"><h2>操作说明</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
@@ -138,14 +142,18 @@
   </div>
   <p>点击左上角切换阶段。演示中点击「接管操作」可延续当前进度。练习采用辅助定位和自动换械。</p>
   <small>简化的交互模拟，仅供体验，不用于临床指导或技能认证。</small>
+<h3>调节与异常处理</h3>
+  <p>调节时按住操作键，指针进入绿色区域再松开。过早松开需重试，过度施力会引发损伤。复查可能暴露残余异常，需要处理后再验证。数值为演示用相对量。</p>
+  <p>“进阶练习”需要自行定位复查异常。双手模式的吻合、腱索调节与补片缝合还需左手持续支撑。胆囊场景可点击“模拟穿破”，或让锐器触及囊壁。演示中可随时接管。</p>
 </dialog>
 <dialog id="summary">
   <div class="row"><h2 id="finish"></h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <div id="stats"></div>
+  <p id="report"></p>
   <div id="log"></div>
   <button class="primary" id="next" hidden>下一场景</button>
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.4.0"></script>
+<script src="/laparo-lab-play/app.js?v=1.5.0"></script>
 </body></html>
