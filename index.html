@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.4.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -16,7 +16,16 @@
   <div class="brand"><img src="/laparo-lab-play/logo.svg" width="31" alt=""><strong>Laparo<span>Lab</span></strong></div>
   <h1><button id="scenes" aria-haspopup="dialog" title="切换场景"><span>腹腔镜胆囊切除术</span><b>切换场景</b><i data-i="ChevronDown"></i></button></h1>
   <div class="spacer"></div>
-  <button id="demo" class="soft" title="观看完整演示"><i data-i="CirclePlay"></i><span>观看演示</span></button>
+  <label class="modeSelect">
+    <i data-i="Keyboard"></i>
+    <select id="mode" aria-label="操控模式" title="操控模式 · M 切换键鼠模式">
+      <option value="mouse">鼠标辅助</option>
+      <option value="keyboard">双手键盘</option>
+      <option value="hybrid">键鼠协同</option>
+      <option value="camera">摄像头</option>
+    </select>
+  </label>
+  <button id="demo"  class="soft" title="观看完整演示"><i data-i="CirclePlay"></i><span>观看演示</span></button>
   <button id="camera" class="primary" title="在本机追踪双手"><i data-i="Video"></i><span>开启摄像头</span></button>
   <b class="divide"></b>
   <button id="help" title="操作说明 (?)"><i data-i="Keyboard"></i><span>操作说明</span></button>
@@ -42,12 +51,21 @@
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
   </section>
-  <div id="live" hidden><span class="lamp"></span>自动演示<button id="take">接管操作</button></div>
+  <section id="sewing" class="hud" hidden aria-label="缝合进度">
+    <div class="stitchRow"><strong id="stitchNote">进针</strong><span id="stitchCount"></span></div>
+    <div id="passes"><span>进针</span><span>拉线</span><span>绕线</span><span>收结</span></div>
+    <div class="stitchRow force"><span>线张力</span><meter id="strain" min="0" max="1" value="0"></meter><output id="load">松弛</output></div>
+  </section>
+  <div id="live"  hidden><span class="lamp"></span>自动演示<button id="take">接管操作</button></div>
   <div class="hud" id="task">
     <div id="taskMeta"><i data-i="Crosshair"></i><span>当前任务</span></div>
     <h3 id="title"></h3>
     <p id="hint"></p>
     <div id="inputHint"><i data-i="Mouse"></i>拖动操作<span>·</span><kbd>F</kbd>对准目标</div>
+  </div>
+  <div class="hud" id="keyGuide" hidden>
+    <div><strong>L</strong> WASD 移动 · 空格 夹持 · Q E 转腕 · Z X 进退</div>
+    <div id="rightKeys"><strong>R</strong> 方向键 移动 · Enter 夹持 · J L 转腕 · U I 进退</div>
   </div>
   <div class="hud" id="optic"><i data-i="Scan"></i><span>30°</span><b></b><span id="zoomReadout">1.0×</span></div>
   <aside id="preview" hidden>
@@ -83,7 +101,7 @@
     <button id="reset" title="重新开始 (R)"><i data-i="RotateCcw"></i></button>
     <b class="divide"></b>
     <button id="guide" aria-pressed="true" title="目标引导 (G)"><i data-i="Focus"></i><span>引导</span></button>
-    <button id="labels" aria-pressed="false" title="解剖标注 (A)"><i data-i="Tags"></i><span>标注</span></button>
+    <button id="labels" aria-pressed="false" title="解剖标注 (B)"><i data-i="Tags"></i><span>标注</span></button>
     <button id="scope" title="调整内镜 (C)"><i data-i="SlidersHorizontal"></i><span>内镜</span></button>
     <b class="divide"></b>
     <button id="hide" title="隐藏界面 (H)"><i data-i="EyeOff"></i></button>
@@ -100,6 +118,9 @@
 </dialog>
 <dialog id="manual">
   <div class="row"><h2>操作说明</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <h3>切换操控</h3>
+  <p>顶部可随时切换模式。按 M 轮换三种桌面模式，F 对准当前目标。双手键盘用 WASD 移动左钳、空格开合，方向键移动右钳、Enter 开合。Q / E 和 J / L 转腕，Z / X 和 U / I 进退。按住 Shift 微调。键鼠协同用左手键盘和右手鼠标。</p>
+  <p>缝合时，沿虚线拉针，松开后重新夹住线尾。绕一圈，再分别向两侧拉开。每段可按 F 重新对准。双手模式先按住左钳，再合右钳。开启引导可以沿箭头转向，关闭引导可自由移动。</p>
   <h3>电脑摄像头</h3>
   <p>点击「开启摄像头」并允许访问。双手放在胸前，掌心朝镜头，张开拇指和食指。保持舒适姿势，点击「校准」或按 K 键。若有多个摄像头，可在预览下方选择。</p>
   <p>移动手掌控制钳尖，捏合拇指与食指执行操作。拖动时保持捏合，松开后可再次操作。单手控制当前器械，双手分别控制左右器械。转动手腕可旋转钳口，靠近镜头可微调深度。勾选「锁定左右手」后，单手离开画面时另一手保留原器械。</p><p>打开覆盖层和夹闭时，左钳靠近胆囊颈后捏合牵拉，右手可同时操作。视野过窄或移动吃力时调高灵敏度。</p>
@@ -112,7 +133,7 @@
     <span>进退器械</span><strong>Shift + 滚轮</strong>
     <span>左右器械</span><strong>1 / 2</strong>
     <span>对准当前目标</span><strong>F</strong>
-    <span>引导 / 标注</span><strong>G / A</strong>
+    <span>引导 / 标注</span><strong>G / B</strong>
     <span>暂停 / 隐藏界面</span><strong>P / H</strong>
   </div>
   <p>点击左上角切换阶段。演示中点击「接管操作」可延续当前进度。练习采用辅助定位和自动换械。</p>
@@ -126,5 +147,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js"></script>
+<script src="/laparo-lab-play/app.js?v=1.4.0"></script>
 </body></html>

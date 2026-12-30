@@ -209,3 +209,32 @@ h1{padding:0 10px}
 #monitor button:disabled{opacity:.45;cursor:default}
 @media(max-height:650px) and (min-width:760px){#monitor{top:calc(4cqh + 82px);gap:4px}#monitor div,#monitor progress{display:none}}
 @media(max-height:540px){#monitor{top:10px;right:var(--gap);left:auto}#timer{display:none}}
+
+/* Input and suture feedback */
+.modeSelect{display:flex;align-items:center;gap:6px;padding:0 10px;color:#d6e1e0;background:#151b1e;border:1px solid #343d41;border-radius:10px}
+.modeSelect svg{width:17px;height:17px;color:var(--mint)}
+.modeSelect select{height:37px;border:0;font:500 13px system-ui;color:inherit;background:#151b1e;cursor:pointer}
+#sewing{right:var(--gap);bottom:calc(4cqh + 42px);width:215px;background:#0a1115db;border:1px solid #ffffff29;border-radius:13px;padding:13px 14px;color:#d7dfe3}
+.stitchRow,#passes{display:flex;align-items:center;justify-content:space-between;gap:8px;font:12px system-ui}
+.stitchRow strong{font-size:14px;color:var(--mint)}
+#stitchCount{font:12px var(--mono)}
+#passes{margin:12px 0 13px;gap:4px}
+#passes span{flex:1;text-align:center;border-top:3px solid #ffffff29;padding-top:6px;color:#9aa3ab}
+#passes .ok{border-color:#398c79}
+#passes .on{border-color:var(--mint);color:var(--mint)}
+#strain{width:88px;height:10px;appearance:none;accent-color:var(--mint);background:transparent}
+#strain::-webkit-meter-bar{border:0;background:#323e45}
+#strain::-webkit-meter-optimum-value{background:var(--mint)}
+#keyGuide{bottom:3cqh;left:50%;transform:translateX(-50%);font:12px/1.9 system-ui;white-space:nowrap;border-radius:10px;background:#0a1115d9;color:#e0e6ec;padding:9px 14px;border:1px solid #ffffff22}
+#keyGuide strong{color:#75eccb;margin-right:6px;font-family:var(--mono)}
+#rightKeys strong{color:#9ccaff}
+#manual{overflow-y:auto}
+@media(max-width:1190px){#help span,#scenes b,.modeSelect svg{display:none}#task{max-width:27vw}}
+@media(max-width:1030px){header{gap:4px}header button{padding:0 9px}#demo span,.brand strong{display:none}#sewing{width:185px;padding:10px}#strain{width:65px}}
+@media(max-width:900px){#keyGuide{font-size:10px;padding:5px 8px}#inputHint{display:none}#hint{font-size:12px}#camera span{display:none}}
+@media(max-width:760px){#sewing{bottom:4cqh;width:152px;padding:8px}#passes{margin:6px 0}#stitchCount{font-size:10px}.force{display:none}#optic{display:none}#scenes b{display:inline}#task{max-width:38vw}#keyGuide{display:none}.modeSelect{padding:0 3px}#help{padding:0 4px}}
+@media(max-width:510px){#fullscreen,.brand{display:none}#scenes{font-size:11px}h1{margin:0}#mode{font-size:11px}header{gap:2px}#demo,#help,#camera{padding:0 6px}}
+@media(max-height:750px){#stage:has(#preview:not([hidden])) #sewing{bottom:12px}#stage:has(#preview:not([hidden])) #optic{display:none}#preview{width:180px}}
+@media(max-height:630px){#stage:has(#preview:not([hidden])) #sewing{display:none}#keyGuide{font-size:10px}#monitor{gap:3px;top:86px}}
+@media(min-height:541px) and (max-height:650px){#monitor{top:calc(4cqh + 94px)}}
+@media(max-height:540px){#monitor{top:10px}}
