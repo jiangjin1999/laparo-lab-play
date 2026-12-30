@@ -301,3 +301,28 @@ h1{padding:0 10px}
 @media(max-height:550px) and (min-width:761px){.practice #monitor{top:8px;right:var(--gap);left:auto}}
 
 @media(max-height:695px){.practice #preview{width:150px;top:45px}.practice #camTip{display:none}}
+#fullOps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#fullOps>div{display:flex;align-items:center;gap:5px;border:1px solid #44786b;border-radius:12px;padding:10px 14px;background:linear-gradient(103deg,#183833,#152126)}
+#fullOps a{flex:1;color:#f7fbf9;text-decoration:none}
+#fullOps small{display:inline-block;margin:0 9px 0 0;color:#72e5c3;font-size:12px}
+#fullOps span{display:block;font-size:12px;color:#b7cbc7;margin-top:3px}
+#fullOps button{border-radius:8px;color:var(--mint);background:#162529;border-color:#397d66;font-size:13px}
+#fullOps a:hover{color:var(--mint)}
+#opDetail{margin:9px 0;color:#d3e0e1;border-bottom:1px solid #ffffff20;padding-bottom:8px}
+.operation .swap{display:none}
+.operation #inspect,.operation #continueLine{background:#215448;color:#afffea}
+.operation #workshop button:disabled{background:transparent;color:#dce4e5;opacity:.44}
+.operation #review{color:#bcbec0}
+.operation #monitor{top:calc(4cqh + 95px)}
+.operation #workshop .microtools:has(button:not([hidden]):only-child){grid-template-columns:1fr}
+.operation #phaseName{font-size:clamp(20px,2vw,28px)}
+.operation #task h3{line-height:1.4}
+.operation #workshop .microtools button{font-size:12px;padding:0 4px}
+.operation #workshop[data-phase=adjust] .read,.operation #opDetail{font-variant-numeric:tabular-nums}
+@media(max-height:780px){.operation #monitor{gap:4px;padding:9px}.operation #monitor div,.operation #monitor progress{display:none}.operation #workshop{bottom:12px}.operation #optic{display:none}.operation #preview{width:158px}.operation #camTip{display:none}}
+@media(max-height:690px){.operation #workshop .read+.read,.operation #tensile+.read,.operation .microtools{margin-top:4px}.operation #workshop{padding:9px 12px}.operation #opDetail{margin:5px 0;padding-bottom:4px}.operation #monitor{top:95px}.operation #preview{width:137px}}
+@media(max-width:850px){#fullOps{grid-template-columns:1fr}.operation #workshop .microtools button{font-size:11px}}
+
+.operation #stage:has(#keyGuide:not([hidden])) #toast{bottom:auto;top:11%}
+.operation #workshop .microtools:not(:has(button:not([hidden])~button:not([hidden]))) button:not([hidden]){grid-column:span 2}
+.operation #workshop[data-phase=saline] .microtools #inspect,.operation #workshop[data-phase=flow] .microtools #inspect{grid-column:span 2}

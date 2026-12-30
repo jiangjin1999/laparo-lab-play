@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.6.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.7.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -56,9 +56,12 @@
   </section>
   <section id="workshop" class="hud" hidden>
     <div class="read"><strong id="score">0 针</strong><span><span id="signalLabel">边缘贴合</span> <b id="result">0%</b></span></div>
-    <div class="read">线张力 <span id="tension"></span></div><div id="tensile"><i></i></div>
+    <div id="opDetail" hidden></div>
+    <div class="read" id="forceBox">线张力 <span id="tension"></span></div><div id="tensile"><i></i></div>
     <div class="read">术野积液 <span id="loss"></span></div><progress id="volume" aria-label="相对积液" max="1"></progress>
     <div class="microtools">
+      <button id="continueLine" hidden title="在抽线后保留长线，N">续针 · N</button>
+      <button id="rework" hidden>返修吻合口</button><button id="reband" hidden>返修成形带</button><button id="readjust" hidden>调节腱索</button>
       <button id="suck" title="V">吸引积液</button><button id="remove" title="Backspace">拆线 / 退针</button>
       <button id="inspect" title="T">负荷复查</button><button id="review">练习复盘</button>
     </div>
@@ -125,6 +128,7 @@
 </footer>
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <section id="fullOps" aria-label="全程自由操作"></section>
   <nav id="variants" aria-label="病例系列"></nav>
   <p id="libHint"></p><div id="practiceCards"></div>
   <div id="filters" role="group" aria-label="按术式筛选"></div>
@@ -170,5 +174,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.6.0"></script>
+<script src="/laparo-lab-play/app.js?v=1.7.0"></script>
 </body></html>
