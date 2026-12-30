@@ -302,12 +302,12 @@ h1{padding:0 10px}
 
 @media(max-height:695px){.practice #preview{width:150px;top:45px}.practice #camTip{display:none}}
 #fullOps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-#fullOps>div{display:flex;align-items:center;gap:5px;border:1px solid #44786b;border-radius:12px;padding:10px 14px;background:linear-gradient(103deg,#183833,#152126)}
-#fullOps a{flex:1;color:#f7fbf9;text-decoration:none}
-#fullOps small{display:inline-block;margin:0 9px 0 0;color:#72e5c3;font-size:12px}
-#fullOps span{display:block;font-size:12px;color:#b7cbc7;margin-top:3px}
-#fullOps button{border-radius:8px;color:var(--mint);background:#162529;border-color:#397d66;font-size:13px}
-#fullOps a:hover{color:var(--mint)}
+:is(#fullOps,#caseProfiles)>div{display:flex;align-items:center;gap:5px;border:1px solid #44786b;border-radius:12px;padding:10px 14px;background:linear-gradient(103deg,#183833,#152126)}
+:is(#fullOps,#caseProfiles) a{flex:1;color:#f7fbf9;text-decoration:none}
+:is(#fullOps,#caseProfiles) small{display:inline-block;margin:0 9px 0 0;color:#72e5c3;font-size:12px}
+:is(#fullOps,#caseProfiles) span{display:block;font-size:12px;color:#b7cbc7;margin-top:3px}
+:is(#fullOps,#caseProfiles) button{border-radius:8px;color:var(--mint);background:#162529;border-color:#397d66;font-size:13px}
+:is(#fullOps,#caseProfiles) a:hover{color:var(--mint)}
 #opDetail{margin:9px 0;color:#d3e0e1;border-bottom:1px solid #ffffff20;padding-bottom:8px}
 .operation .swap{display:none}
 .operation #inspect,.operation #continueLine{background:#215448;color:#afffea}
@@ -345,3 +345,19 @@ h1{padding:0 10px}
 #flowHistory{height:43px}
 @media(max-height:810px){#flowHistory,#flowCaption{display:none}}
 @media(max-height:860px){.operation #workshop:has(#inspect:not([hidden])){bottom:16px}}
+
+#caseProfiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:9px}
+#caseProfiles>div{font-size:13px;background:linear-gradient(113deg,#192c3b,#16202b);border-color:#395769;padding:10px}
+#caseProfiles strong{color:#c0e9ff}
+#caseProfiles button{padding:0 8px;color:#a0dafa;border-color:#405a6c}
+#caseProfiles span{font-size:11px}
+#lvView,#lvLabel{grid-column:1/-1;width:100%;color:#b8c9c9;font-size:11px}
+#lvView{border-top:1px solid #ffffff1f;padding-top:5px}
+@media(max-height:770px){#lvView,#lvLabel{display:none}}
+@media(max-width:940px){#caseProfiles{grid-template-columns:1fr}}
+
+@media(max-height:900px){.operation #optic{display:none}.operation #workshop{bottom:13px}}
+@media(max-height:859px){#perfusion{gap:3px 6px;padding:9px 12px}#lvView{height:85px;object-fit:contain}}
+@media(max-height:839px){.operation #workshop .read+.read,.operation #tensile+.read,.operation .microtools{margin-top:6px}}
+
+#lvotView{left:50%;top:50%;transform:translate(-50%,-50%);width:min(55cqh,42vw,506px);height:auto;pointer-events:none;border:1px solid #8ab6ba63;background:#081316f5;border-radius:16px;box-shadow:0 18px 44px #0006}

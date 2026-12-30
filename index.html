@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.8.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.9.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -54,12 +54,15 @@
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
   </section>
+  <canvas id="lvotView" class="hud" width="1000" height="720" hidden aria-label="二尖瓣前叶、室间隔与左室流出道相对运动示意"></canvas>
   <section id="perfusion" class="hud" hidden aria-label="循环支持示意">
-    <b id="circuitMode"></b><small>研究模拟</small>
+    <b id="circuitMode"></b><small>未临床验证</small>
     <div id="outputMeter"></div><span id="circuitStatus"></span>
     <span id="reservoir"></span><div id="levelMeter"></div>
     <canvas id="flowHistory" width="360" height="96" aria-label="模拟相对流量随时间变化"></canvas>
     <span id="flowCaption"></span>
+    <canvas id="lvView" width="360" height="196" hidden aria-label="动态左心剖面和相对血流"></canvas>
+    <span id="lvLabel" hidden>左心示意 · 周期均值为相对量</span>
   </section>
   <section id="workshop"  class="hud" hidden>
     <div class="read"><strong id="score">0 针</strong><span><span id="signalLabel">边缘贴合</span> <b id="result">0%</b></span></div>
@@ -136,6 +139,7 @@
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
+  <section id="caseProfiles" aria-label="病变对照"></section>
   <nav id="variants" aria-label="病例系列"></nav>
   <p id="libHint"></p><div id="practiceCards"></div>
   <div id="filters" role="group" aria-label="按术式筛选"></div>
@@ -181,5 +185,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.8.0"></script>
+<script src="/laparo-lab-play/app.js?v=1.9.0"></script>
 </body></html>
