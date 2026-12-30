@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.5.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.6.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -53,6 +53,15 @@
     <button id="flow" aria-pressed="false" title="相对流向示意，不代表真实流量">显示血流示意</button>
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
+  </section>
+  <section id="workshop" class="hud" hidden>
+    <div class="read"><strong id="score">0 针</strong><span><span id="signalLabel">边缘贴合</span> <b id="result">0%</b></span></div>
+    <div class="read">线张力 <span id="tension"></span></div><div id="tensile"><i></i></div>
+    <div class="read">术野积液 <span id="loss"></span></div><progress id="volume" aria-label="相对积液" max="1"></progress>
+    <div class="microtools">
+      <button id="suck" title="V">吸引积液</button><button id="remove" title="Backspace">拆线 / 退针</button>
+      <button id="inspect" title="T">负荷复查</button><button id="review">练习复盘</button>
+    </div>
   </section>
   <section id="sewing" class="hud" hidden aria-label="缝合进度">
     <div class="stitchRow"><strong id="stitchNote">进针</strong><span id="stitchCount"></span></div>
@@ -116,12 +125,18 @@
 </footer>
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <nav id="variants" aria-label="病例系列"></nav>
+  <p id="libHint"></p><div id="practiceCards"></div>
   <div id="filters" role="group" aria-label="按术式筛选"></div>
   <div id="cards"></div>
   <small>切换病例将关闭摄像头。仅模拟局部操作与定性反馈，省略完整手术流程，不能用于临床指导或能力认证。</small>
 </dialog>
 <dialog id="manual">
   <div class="row"><h2>操作说明</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
+  <section id="freeHelp" hidden><h3>自由缝合</h3>
+    <div class="intro">任选落点，按住右钳从一侧组织拖到另一侧，松开。再夹住出针端向外抽线，松开后绕左钳一周，向两侧拉开，进入绿色张力区后松手。两种绕行方向均可，左手可以选择牵拉位置。双手模式要自己夹住短线尾，鼠标辅助会代持线尾。</div>
+    <div class="intro">G 切换组织边线，F 在抽线或打结时找回线端。左钳可以按压渗血处，V 换吸引器，Backspace 撤针或拆掉上一针。T 复查贴合效果，可返回补缝。所有读数是演示用相对量。</div>
+  </section>
   <h3>切换操控</h3>
   <p>顶部可随时切换模式。按 M 轮换三种桌面模式，F 对准当前目标。双手键盘用 WASD 移动左钳、空格开合，方向键移动右钳、Enter 开合。Q / E 和 J / L 转腕，Z / X 和 U / I 进退。按住 Shift 微调。键鼠协同用左手键盘和右手鼠标。</p>
   <p>缝合时，沿虚线拉针，松开后重新夹住线尾。绕一圈，再分别向两侧拉开。每段可按 F 重新对准。双手模式先按住左钳，再合右钳。开启引导可以沿箭头转向，关闭引导可自由移动。</p>
@@ -155,5 +170,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.5.0"></script>
+<script src="/laparo-lab-play/app.js?v=1.6.0"></script>
 </body></html>
