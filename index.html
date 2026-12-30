@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.9.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -51,6 +51,7 @@
     <div><span id="cycle"></span><span id="phys"></span></div>
     <button id="slow" aria-pressed="false">慢放 × 0.25</button>
     <button id="flow" aria-pressed="false" title="相对流向示意，不代表真实流量">显示血流示意</button>
+    <button id="openAtlas" hidden>个体影像对照 ↗</button>
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
   </section>
@@ -61,6 +62,8 @@
     <span id="reservoir"></span><div id="levelMeter"></div>
     <canvas id="flowHistory" width="360" height="96" aria-label="模拟相对流量随时间变化"></canvas>
     <span id="flowCaption"></span>
+    <canvas id="spectral" width="360" height="154" hidden aria-label="归一化射血流速包络，黄色为文献近似，绿色为模拟"></canvas>
+    <span id="jetCaption" hidden>归一化波形 · 黄为文献近似</span>
     <canvas id="lvView" width="360" height="196" hidden aria-label="动态左心剖面和相对血流"></canvas>
     <span id="lvLabel" hidden>左心示意 · 周期均值为相对量</span>
   </section>
@@ -73,7 +76,7 @@
       <button id="exchange" hidden>换手 · Y</button><button id="continueLine" hidden title="在抽线后保留长线，N">续针 · N</button>
       <button id="rework" hidden>返修吻合口</button><button id="reband" hidden>返修成形带</button><button id="readjust" hidden>调节腱索</button>
       <button id="suck" title="V">吸引积液</button><button id="remove" title="Backspace">拆线 / 退针</button>
-      <button id="inspect" title="T">负荷复查</button><button id="review">练习复盘</button>
+      <button id="inspect" title="T">负荷复查</button><button id="probeCase" hidden title="保留切面，由演示完成中间步骤，直接比较相同负荷的两种状态">保留切面 · 预演至复跳</button><button id="review">练习复盘</button>
     </div>
   </section>
   <section id="sewing" class="hud" hidden aria-label="缝合进度">
@@ -136,9 +139,39 @@
     <button class="swap" title="更换右侧器械"><i data-i="ChevronUp"></i></button>
   </div>
 </footer>
+<dialog id="atlas" aria-labelledby="atlasName">
+ <div class="row"><h2 id="atlasName"></h2><button class="dismiss" title="返回操作"><i data-i="X"></i></button></div>
+ <div class="atlasTabs"><button data-set="hcm">HCM 三维模型</button><button data-set="ct">心脏 CT</button><button id="atlasReset">重置视图</button></div>
+ <p id="atlasNote"></p>
+ <section id="atlasStage">
+   <div class="atlasPair">
+     <div class="atlasCell"><canvas id="atlas3d" aria-label="可旋转三维模型"></canvas><small>拖动旋转 · 滚轮缩放</small></div>
+     <div class="atlasCell"><canvas id="atlasSlice" width="640" height="640" aria-label="切面测距"></canvas><small id="atlasScale"></small></div>
+   </div>
+   <div class="atlasRow"><select id="atlasAxis" aria-label="切面方向"><option value="0">YZ 平面</option><option value="1">XZ 平面</option><option value="2">XY 平面</option></select>
+   <input id="atlasPos" type="range" min="0" step="1" aria-label="切面位置"><output id="atlasCount"></output>
+   <label><input type="checkbox" id="atlasPlane">剖开模型</label>
+   <label><input type="checkbox" id="atlasColor">叠加分割</label></div>
+   <div class="atlasTools">
+     <button id="voxelMode" aria-pressed="false">虚拟移除心肌</button>
+     <select id="voxelRadius" aria-label="球形笔刷直径"><option value="3">直径 6 mm</option><option value="5" selected>直径 10 mm</option><option value="8">直径 16 mm</option></select>
+     <button id="voxelUndo" disabled>撤销</button><button id="voxelRestore" disabled>还原</button>
+     <span id="voxelCount"></span>
+   </div>
+   <div id="atlasLayers"></div><span id="atlasArea"></span>
+ </section>
+ <div class="atlasSource"><a id="atlasCredit" target="_blank" rel="noopener noreferrer"></a> · 重采样与简化仅供观察</div>
+ <aside class="echoFacts"><b>独立超声病例　/　HOCM 合并二尖瓣病变</b>
+ <p>室间隔 24.6 mm　·　术前流出道平均 / 峰值压差 55 / 123 mmHg　·　术后平均压差 5 mmHg</p>
+ <a href="https://www.ctsnet.org/article-video/robotic-endoscopic-transmitral-septal-myectomy-and-concomitant-mitral-valve-repair/" target="_blank" rel="noopener noreferrer">查看 CTSNet 病例与实拍 ↗</a>　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3484620/" target="_blank" rel="noopener noreferrer">另一患者 · 晚峰频谱与术前后经食管超声（图 1–3）↗</a>　黄线为图 1 单个射血包络的手工近似，时长与峰速各自归一化。各组资料未配准。手术和血流均为独立模拟。</aside>
+</dialog>
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
+  <section id="focusCase" aria-label="联合修复">
+    <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>46 阶段 · 自由切削、前叶重建、P2 成形与复跳负荷对照</span></a>
+    <button id="atlasLink">个体解剖</button><button id="hocmDemo">显露起演示</button></div>
+  </section>
   <section id="caseProfiles" aria-label="病变对照"></section>
   <nav id="variants" aria-label="病例系列"></nav>
   <p id="libHint"></p><div id="practiceCards"></div>
@@ -185,5 +218,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.9.0"></script>
+<script src="/laparo-lab-play/app.js?v=2.0.0"></script>
 </body></html>

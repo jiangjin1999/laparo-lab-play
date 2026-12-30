@@ -2,6 +2,14 @@
 
 The included client uses Three.js, Lucide icons and MediaPipe Tasks Vision. The app bundles the JavaScript through esbuild and uses unmodified MediaPipe WebAssembly files and the [Hand Landmarker float16 task, version 1](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task). Package versions and integrity metadata are in package-lock.json.
 
+## Cardiac anatomy data in the optional viewer
+
+- CT s0957 is derived from the TotalSegmentator dataset by Jakob Wasserthal et al. (https://zenodo.org/records/10047292), using MedOtter’s cardiac subset (https://huggingface.co/datasets/MedOtter/totalsegmentator-cardiac/tree/main/s0957). The data are licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Laparo Lab selected seven labels, cropped the heart region, masked surrounding voxels, applied a fixed display window, removed the original headers, and generated simplified surface meshes and a compressed volume for this viewer. No original CT series is included.
+- HCM case model 43, NIH 3D 3DPX-007494, version 3 (https://3d.nih.gov/entries/3DPX-007494). Matthew Bramlet. Requested attribution Mena, KA. Public domain CC0 (https://creativecommons.org/publicdomain/zero/1.0/). The viewer recenters and simplifies the three surface meshes and rasterizes them to a 1 mm voxel grid. The source does not establish obstructive physiology.
+- Separate clinical observations are attributed in the viewer. The relative time landmarks for the amber curve are approximate readings from Figure 1 of Severe mitral regurgitation treated by ventricular septal myectomy (https://pmc.ncbi.nlm.nih.gov/articles/PMC3484620/). The paired clinical measurements are from the CTSNet combined procedure case (https://www.ctsnet.org/article-video/robotic-endoscopic-transmitral-septal-myectomy-and-concomitant-mitral-valve-repair/). No third-party video, ultrasound images, or audio are bundled.
+
+No source author or institution has evaluated or endorsed the simulation. All surgical and hemodynamic responses are synthetic and unvalidated.
+
 ## Three.js
 
 The MIT License
