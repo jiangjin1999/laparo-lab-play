@@ -326,3 +326,22 @@ h1{padding:0 10px}
 .operation #stage:has(#keyGuide:not([hidden])) #toast{bottom:auto;top:11%}
 .operation #workshop .microtools:not(:has(button:not([hidden])~button:not([hidden]))) button:not([hidden]){grid-column:span 2}
 .operation #workshop[data-phase=saline] .microtools #inspect,.operation #workshop[data-phase=flow] .microtools #inspect{grid-column:span 2}
+
+.operation #segments{gap:2px;width:min(218px,25vw)}
+.operation #segments span{flex:1}
+.operation #phases{width:290px;max-height:90%;z-index:14}
+#perfusion{right:var(--gap);top:calc(4cqh + 47px);width:210px;display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:12px 14px;border:1px solid #ffffff29;border-radius:12px;background:#091114e0;pointer-events:none;font:12px system-ui;font-variant-numeric:tabular-nums}
+#perfusion b{color:#7ef0d0}
+#perfusion small{color:#99adb2}
+#outputMeter,#levelMeter{height:4px;border-radius:3px;grid-column:1/-1;background:linear-gradient(to right,#61cbea var(--pump),#f18c86 var(--pump) calc(var(--native) + var(--pump)),#334245 0)}
+#levelMeter{background:linear-gradient(to right,#9eafbb var(--level),#334245 0);height:2px}
+#perfusion.low b{color:#ffb164}
+#stage:has(#preview:not([hidden])) #perfusion{display:none}
+@media(max-height:740px){#perfusion{padding:7px;gap:3px;top:47px}#perfusion small,#levelMeter{display:none}#perfusion b{grid-column:span 2}}
+@media(max-width:820px),(max-height:600px){#perfusion{display:none}}
+
+
+#flowHistory,#flowCaption{grid-column:1/-1;width:100%;color:#acc2c5;font-size:11px}
+#flowHistory{height:43px}
+@media(max-height:810px){#flowHistory,#flowCaption{display:none}}
+@media(max-height:860px){.operation #workshop:has(#inspect:not([hidden])){bottom:16px}}

@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.7.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=1.8.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -54,13 +54,20 @@
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
   </section>
-  <section id="workshop" class="hud" hidden>
+  <section id="perfusion" class="hud" hidden aria-label="循环支持示意">
+    <b id="circuitMode"></b><small>研究模拟</small>
+    <div id="outputMeter"></div><span id="circuitStatus"></span>
+    <span id="reservoir"></span><div id="levelMeter"></div>
+    <canvas id="flowHistory" width="360" height="96" aria-label="模拟相对流量随时间变化"></canvas>
+    <span id="flowCaption"></span>
+  </section>
+  <section id="workshop"  class="hud" hidden>
     <div class="read"><strong id="score">0 针</strong><span><span id="signalLabel">边缘贴合</span> <b id="result">0%</b></span></div>
     <div id="opDetail" hidden></div>
     <div class="read" id="forceBox">线张力 <span id="tension"></span></div><div id="tensile"><i></i></div>
     <div class="read">术野积液 <span id="loss"></span></div><progress id="volume" aria-label="相对积液" max="1"></progress>
     <div class="microtools">
-      <button id="continueLine" hidden title="在抽线后保留长线，N">续针 · N</button>
+      <button id="exchange" hidden>换手 · Y</button><button id="continueLine" hidden title="在抽线后保留长线，N">续针 · N</button>
       <button id="rework" hidden>返修吻合口</button><button id="reband" hidden>返修成形带</button><button id="readjust" hidden>调节腱索</button>
       <button id="suck" title="V">吸引积液</button><button id="remove" title="Backspace">拆线 / 退针</button>
       <button id="inspect" title="T">负荷复查</button><button id="review">练习复盘</button>
@@ -133,7 +140,7 @@
   <p id="libHint"></p><div id="practiceCards"></div>
   <div id="filters" role="group" aria-label="按术式筛选"></div>
   <div id="cards"></div>
-  <small>切换病例将关闭摄像头。仅模拟局部操作与定性反馈，省略完整手术流程，不能用于临床指导或能力认证。</small>
+  <small>切换病例将关闭摄像头。分段模拟与全程模拟均采用定性反馈。研究原型未经临床验证，不能用于手术指导或能力认证。</small>
 </dialog>
 <dialog id="manual">
   <div class="row"><h2>操作说明</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
@@ -174,5 +181,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=1.7.0"></script>
+<script src="/laparo-lab-play/app.js?v=1.8.0"></script>
 </body></html>
