@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e10">
 <title>Song-Lab · HOCM / SAM 联合修复</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.2">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.1.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -60,6 +60,7 @@
     <div><span id="cycle"></span><span id="phys"></span></div>
     <button id="slow" aria-pressed="false">慢放 × 0.25</button>
     <button id="flow" aria-pressed="false" title="相对流向示意，不代表真实流量">显示血流示意</button>
+    <button id="caseImages" hidden>同例 CTA 与超声 ↗</button>
     <button id="openAtlas" hidden>个体影像对照 ↗</button>
     <button id="compareValve" aria-pressed="false" hidden>查看连接前</button>
     <progress aria-label="模拟收缩程度" id="wave" value="0" max="1"></progress>
@@ -71,8 +72,9 @@
     <span id="reservoir"></span><div id="levelMeter"></div>
     <canvas id="flowHistory" width="360" height="96" aria-label="模拟相对流量随时间变化"></canvas>
     <span id="flowCaption"></span>
-    <canvas id="spectral" width="360" height="154" hidden aria-label="归一化射血流速包络，黄色为文献近似，绿色为模拟"></canvas>
-    <span id="jetCaption" hidden>归一化波形 · 黄为文献近似</span>
+    <canvas id="spectral" width="360" height="154" hidden aria-label="归一化射血流速包络，黄色为同一患者术前频谱近似，绿色为模拟"></canvas>
+    <span id="jetCaption" hidden>归一化波形 · 黄为同例近似</span>
+    <button id="ctMini" hidden title="放大当前切面"><canvas width="400" height="400"></canvas><span></span></button>
     <canvas id="lvView" width="360" height="196" hidden aria-label="动态左心剖面和相对血流"></canvas>
     <span id="lvLabel" hidden>左心示意 · 周期均值为相对量</span>
   </section>
@@ -172,14 +174,52 @@
  <div class="atlasSource"><a id="atlasCredit" target="_blank" rel="noopener noreferrer"></a> · 重采样与简化仅供观察</div>
  <aside class="echoFacts"><b>独立超声病例　/　HOCM 合并二尖瓣病变</b>
  <p>室间隔 24.6 mm　·　术前流出道平均 / 峰值压差 55 / 123 mmHg　·　术后平均压差 5 mmHg</p>
- <a href="https://www.ctsnet.org/article-video/robotic-endoscopic-transmitral-septal-myectomy-and-concomitant-mitral-valve-repair/" target="_blank" rel="noopener noreferrer">查看 CTSNet 病例与实拍 ↗</a>　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3484620/" target="_blank" rel="noopener noreferrer">另一患者 · 晚峰频谱与术前后经食管超声（图 1–3）↗</a>　黄线为图 1 单个射血包络的手工近似，时长与峰速各自归一化。各组资料未配准。手术和血流均为独立模拟。</aside>
+ <a href="https://www.ctsnet.org/article-video/robotic-endoscopic-transmitral-septal-myectomy-and-concomitant-mitral-valve-repair/" target="_blank" rel="noopener noreferrer">查看 CTSNet 病例与实拍 ↗</a>　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3484620/" target="_blank" rel="noopener noreferrer">另一患者 · 晚峰频谱与术前后经食管超声（图 1–3）↗</a>　此处的两组病例独立于术野的 CTA 与超声。HOCM 复跳黄线取自「同例 CTA 与超声」原文图 1B。</aside>
+</dialog>
+<dialog id="paired" aria-labelledby="pairedTitle">
+  <div class="row"><h2 id="pairedTitle">HOCM <em>／</em> 同例影像与修复推演</h2><button class="dismiss" title="回到术野" aria-label="回到术野"><i data-i="X"></i></button></div>
+  <nav id="studyNav"><button data-page="axis">切面联动</button><button data-page="post">术后对照</button><button data-page="fit">二维配准</button><button data-page="study">复跳推演</button></nav>
+  <div id="imagePair">
+    <section>
+      <strong id="ctTitle"></strong>
+      <canvas id="ctaFrame" width="600" height="600" aria-label="术前 CTA 与当前模拟轮廓"></canvas>
+      <label id="sampleLabel"><span>基底</span><input id="sample" type="range" min="0" max="14" aria-label="短轴切面"><span>心尖侧</span></label>
+      <label id="opacityLabel"><span>超声叠加</span><input id="opacity" type="range" min="0" max="100" value="44" aria-label="超声叠加透明度"><output></output></label>
+      <p id="ctNote"></p>
+    </section>
+    <section>
+      <nav id="echoNav"><button data-echo="pre">术前</button><button data-echo="tee">术中</button><button data-echo="day3">第 3 天</button><button data-echo="day7">第 7 天</button></nav>
+      <nav id="postNav" hidden><button data-level="0">基底</button><button data-level="1">中部</button><button data-level="2">心尖侧</button></nav>
+      <canvas id="echoFrame" width="600" height="600" aria-label="同例超声原始时序片段"></canvas>
+      <label id="cineBar"><button id="cineToggle">暂停</button><input type="range" min="0" max="35" id="cineFrame" aria-label="超声帧"><output id="frameNum"></output><button id="colorFlow" hidden>彩色血流</button></label>
+      <p id="echoNote"></p>
+    </section>
+  </div>
+  <div id="replayPanel" hidden>
+    <div class="studyModes">
+      <nav><button id="wallOnly">不加 P2 病变</button><button id="joint">叠加 P2 病变</button></nav>
+      <div><button id="restLoad">恢复充盈</button><button id="highLoad">负荷挑战</button></div>
+    </div>
+    <div id="studyControls">
+      <label>充盈减弱<input type="range" id="deficit" min="0" max="100" value="75"><output></output></label>
+      <label>收缩增强<input type="range" id="drive" min="0" max="100" value="75"><output></output></label>
+      <label>左腱索微调<input type="range" id="trimL" min="-25" max="25" value="0"><output></output></label>
+      <label>右腱索微调<input type="range" id="trimR" min="-25" max="25" value="0"><output></output></label>
+    </div>
+    <div id="traceGrid"></div>
+    <div class="tableWrap"><table><thead><tr><th>同负荷 · 第 6 搏</th><th>最小开度</th><th>SAM 峰值</th><th>流出道峰压差</th><th>平均反流</th><th>平均射血</th></tr></thead><tbody id="studyRows"></tbody></table></div>
+    <p id="studyNote"></p>
+    <p>各组从相同初始容积计算。全部为无量纲模拟值，不能换算为 mmHg 或判断手术效果。微调只在此页试算，不改写操作。</p>
+  </div>
+  <p id="pairedLimit"></p>
+  <footer>Andrushchuk 等 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13849855/" target="_blank" rel="noopener noreferrer">原始病例与影像 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 裁剪、重采样及局部建模 · 仅科研演示</footer>
 </dialog>
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
   <section id="focusCase" aria-label="联合修复">
     <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>肥厚型梗阻性心肌病 · 46 阶段 · 从开胸到关胸</span></a>
-    <button id="atlasLink">个体解剖</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
+    <button id="atlasLink">同例 CT 与超声</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
   </section>
   <section id="caseProfiles" aria-label="病变对照"></section>
   <nav id="variants" aria-label="病例系列"></nav>
@@ -227,5 +267,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=2.0.2"></script>
+<script src="/laparo-lab-play/app.js?v=2.1.0"></script>
 </body></html>
