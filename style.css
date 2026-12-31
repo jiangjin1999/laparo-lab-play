@@ -475,3 +475,71 @@ h1{padding:0 10px}
 .studyModes{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px;gap:7px}
 .studyModes>div button{font-size:12px;height:28px;margin-left:6px;border:1px solid #3b5f60;color:#c3dbd6}
 @media(min-width:720px) and (max-height:820px){#paired{padding:12px 20px}#traceGrid{margin:8px 0}#paired th,#paired td{padding:6px}#studyNav{margin:4px 0 7px;padding-bottom:6px}}
+/* Same-case procedure choices */
+#choosePlan{color:#9ef3dc;border:1px solid #30574f;padding:0 11px;background:#102925;font-size:13px;gap:6px;height:34px}
+#choosePlan b{font-weight:500}
+#choosePlan span{border-left:1px solid #376058;padding-left:8px}
+#choosePlan svg{width:16px;height:16px}
+#choosePlan .icon{width:13px}
+#choosePlan:hover{border-color:var(--mint)}
+#planPicker{width:min(870px,96vw);max-height:94dvh;padding:19px 24px;border-color:#3a4d53;background:#101a1e}
+#planPicker h2{font-size:21px;font-weight:620}
+.planCase{display:flex;align-items:center;gap:18px;margin:12px 0 18px;font-size:13px}
+.planCase label{color:#97b5b6;display:flex;gap:10px;align-items:center;flex-shrink:0}
+#planProfile{background:#1d3035;color:#ebf8f7;border:1px solid #3b5458;border-radius:7px;font-size:14px;padding:8px}
+#planContext{color:#b2c5c9;line-height:1.6}
+#planOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#planOptions article{display:flex;flex-direction:column;min-width:0}
+#planOptions button{flex:1;height:auto;display:flex;flex-direction:column;align-items:stretch;padding:15px 18px 17px;text-align:left;white-space:normal;border:1px solid #385059;background:#16252b;border-radius:13px;gap:8px}
+#planOptions button:hover{border-color:#739d9a}
+#planOptions button[aria-pressed=true]{background:linear-gradient(125deg,#153736,#14292a);border-color:var(--mint);box-shadow:inset 0 0 0 1px #70f8ce38}
+.planMeta{display:flex;align-items:center;color:#b8ced4;font-size:13px;min-height:22px}
+.planMeta em{margin-left:10px;font:12px system-ui;background:#254941;color:#aafadd;border-radius:4px;padding:2px 8px}
+.planMeta i{margin-left:auto;width:18px;height:18px;border:1px solid #618080;border-radius:50%}
+[aria-pressed=true] .planMeta{color:#82eace}
+[aria-pressed=true] .planMeta i{background:var(--mint);box-shadow:inset 0 0 0 4px #153736;border-color:var(--mint)}
+#planOptions svg{display:block;width:100%;height:98px;background:radial-gradient(ellipse,#46928a16,transparent 76%)}
+#planOptions strong{font-size:18px;font-weight:580;color:#f3f9f8}
+.planDesc{font-size:14px;color:#c0cccf;line-height:1.65;flex:1}
+.planPath{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;color:#94dfd0;font-size:12px;line-height:1.65;border-top:1px solid #bddcdb22;padding-top:10px;margin-top:4px}
+.planPath b{color:#758886}
+#planOptions a{color:#9cb7bd;font-size:12px;margin:8px 5px;text-underline-offset:4px;text-decoration-color:#587076;align-self:flex-start}
+#planOptions a:hover{color:var(--mint)}
+#songPack{background:#242624;border:1px solid #524b39;border-radius:9px;margin:9px 0 15px;padding:11px 15px;color:#efd6a5}
+#songPack summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
+#songPack summary::-webkit-details-marker{display:none}
+#songPack summary strong{font-size:14px;font-weight:560}
+#songPack summary span{font-size:12px;color:#ffcd82;background:#493a26;padding:2px 8px;border-radius:5px}
+#songPack em{font:13px system-ui;color:#c5baa7;margin-left:auto}
+#songPack svg{width:15px;height:15px}
+#songPack[open] svg{transform:rotate(180deg)}
+#songPack p{font-size:13px;color:#cec3b0}
+.planActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#planNotice{margin-right:auto;font-size:12px;color:var(--mint)}
+#copyPlan{padding:0 6px;color:#bcd3d5}
+#previewPlan{background:transparent;color:#a8efdc;border-color:#385854}
+#planLink{margin-top:5px;width:100%;padding:6px}
+#planPicker .planCaveat{font-size:12px;color:#96adb0;line-height:1.6}
+#repeatPlan{margin:0 6px 10px 0;font-size:13px}
+@media(max-width:1320px){header h1{padding-right:0}#choosePlan{padding:0 7px}}
+@media(max-width:1190px){#choosePlan span{display:none}}
+@media(max-width:1020px){#choosePlan .icon{display:none}#choosePlan{padding:0 6px}#scenes span{max-width:18vw;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:850px){#choosePlan svg{display:none}#choosePlan{font-size:12px}}
+@media(max-width:720px){
+ #planPicker{padding:12px 14px}#planPicker h2{font-size:18px}.planCase{display:grid;gap:6px;margin:6px 0 11px}#planProfile{flex:1}
+ #planOptions{gap:8px}#planOptions button{padding:9px;gap:6px}#planOptions strong{font-size:15px}#planOptions svg{height:70px}
+ .planDesc,.planMeta,#planContext{font-size:12px}.planPath{font-size:11px;gap:3px}#planOptions a{font-size:11px;margin:7px 2px}
+ .planMeta em{padding:1px 3px;margin-left:4px;font-size:10px}.planMeta i{width:14px;height:14px}
+ #songPack{padding:9px;margin:5px 0 9px}#songPack summary{gap:5px}#songPack em{font-size:11px}
+ .planActions{display:grid;grid-template-columns:1fr 1fr;gap:5px}.planActions button{font-size:13px;padding:0 6px}
+ #planNotice{grid-row:3;grid-column:span 2}
+ #fullOps>div,#caseProfiles>div{flex-wrap:wrap}#fullOps a,#caseProfiles a{min-width:100%}
+}
+@media(max-width:390px){#choosePlan{padding:0 4px;height:30px;font-size:11px}#planPicker{padding:10px}#planOptions button{padding:7px}.planCase label{gap:6px}}
+@media(max-height:720px) and (min-width:721px){#planOptions svg{height:68px}#planOptions button{gap:5px;padding:10px 14px}.planCase{margin:6px 0 11px}#planPicker{padding:13px 22px}}
+
+#packBadge{font:12px system-ui;color:#98e5ce;background:#1b3834;padding:3px 8px;border-radius:5px;margin-left:12px;vertical-align:middle}
+#songPack #packSteps{color:#e0e5e1;font-size:12px}
+#planOptions a{overflow-wrap:anywhere}
+@media(max-width:720px){#planOptions a{min-height:34px}#previewPlan{font-size:12px;padding:0 3px;white-space:normal}}
+@media(max-width:365px){#planOptions .planMeta em{font-size:9px;margin-left:1px;padding:1px}.planMeta{font-size:11px}.planMeta i{width:11px;height:11px}#planOptions strong{font-size:14px}#songPack em{font-size:10px}}

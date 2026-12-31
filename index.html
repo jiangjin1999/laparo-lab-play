@@ -8,13 +8,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e10">
 <title>Song-Lab · HOCM / SAM 联合修复</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.1.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.2.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
 <header>
   <div class="brand"><img src="/laparo-lab-play/logo.svg" width="31" alt=""><strong>Song-<span>Lab</span></strong></div>
   <h1><button id="scenes" aria-haspopup="dialog" title="病例库"><span>HOCM / SAM 联合修复</span><b>病例库</b><i data-i="ChevronDown"></i></button></h1>
+  <button id="choosePlan" hidden aria-haspopup="dialog" title="手术方案"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-4c0-3 12-1 12-7V3M4 3v3c0 3 4 2 6 4M1 6l3-3 3 3m6 0 3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg><b>方案</b><span></span><i data-i="ChevronDown"></i></button>
   <div class="spacer"></div>
   <label class="modeSelect">
     <i data-i="Keyboard"></i>
@@ -214,12 +215,35 @@
   <p id="pairedLimit"></p>
   <footer>Andrushchuk 等 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13849855/" target="_blank" rel="noopener noreferrer">原始病例与影像 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 裁剪、重采样及局部建模 · 仅科研演示</footer>
 </dialog>
+<dialog id="planPicker" aria-labelledby="planHeading">
+  <div class="row">
+    <h2 id="planHeading">手术方案<span id="packBadge"></span></h2><button class="dismiss" title="返回" aria-label="关闭方案选择"><i data-i="X"></i></button>
+  </div>
+  <div class="planCase">
+    <label>病例<select id="planProfile"></select></label>
+    <span id="planContext"></span>
+  </div>
+  <div id="planOptions" role="group" aria-label="同病例方案"></div>
+  <details id="songPack">
+    <summary><strong>宋式手术包</strong><span>待接入</span><em>公开示例占位</em><i data-i="ChevronDown"></i></summary>
+    <p id="planOrigin"></p><p id="packSteps"></p>
+    <p>内部手术包尚未提供。当前仅演示公开方法，未使用宋医生团队的内部方案。</p>
+  </details>
+  <div class="planActions">
+    <button id="copyPlan" title="复制所选方案的练习链接">复制链接</button>
+    <div role="status" id="planNotice"></div>
+    <button id="previewPlan" class="soft">从差异段体验</button>
+    <button id="demoPlan" class="soft"><i data-i="CirclePlay"></i>全程演示</button>
+    <button id="startPlan" class="primary">从头练习</button>
+  </div>
+  <p class="planCaveat">开始新方案会重置本次操作并关闭摄像头。关闭窗口可继续当前操作。公开资料仅供方法对照，模拟未经临床验证。</p>
+</dialog>
 <dialog id="library">
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
   <section id="focusCase" aria-label="联合修复">
     <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>肥厚型梗阻性心肌病 · 46 阶段 · 从开胸到关胸</span></a>
-    <button id="atlasLink">同例 CT 与超声</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
+    <button data-compare="hocm">方案对照</button><button id="atlasLink">同例 CT 与超声</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
   </section>
   <section id="caseProfiles" aria-label="病变对照"></section>
   <nav id="variants" aria-label="病例系列"></nav>
@@ -263,9 +287,10 @@
   <div id="stats"></div>
   <p id="report"></p>
   <div id="log"></div>
+  <button id="repeatPlan" class="soft" hidden>同病例换方案</button>
   <button class="primary" id="next" hidden>下一场景</button>
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=2.1.0"></script>
+<script src="/laparo-lab-play/app.js?v=2.2.0"></script>
 </body></html>
