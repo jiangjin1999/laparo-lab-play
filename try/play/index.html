@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
 <title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.1">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -25,7 +25,16 @@
       <option value="camera">摄像头</option>
     </select>
   </label>
-  <button id="demo"  class="soft" title="观看完整演示"><i data-i="CirclePlay"></i><span>观看演示</span></button>
+  <div class="demoEntry">
+    <button id="demo" class="soft" title="观看完整演示"><i data-i="CirclePlay"></i><span>观看演示</span></button>
+    <div id="demoTip" hidden>
+      <button id="demoFirst" type="button">
+        <svg aria-hidden="true" viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 42 Q36 38 35 5 M24 16 L35 4 L42 18"/></svg>
+        <strong>先看演示</strong><small id="demoNote">随时可以接管操作</small>
+      </button>
+      <button id="skipDemoTip" type="button" aria-label="关闭演示提示" title="跳过提示"><i data-i="X"></i></button>
+    </div>
+  </div>
   <button id="camera" class="primary" title="在本机追踪双手"><i data-i="Video"></i><span>开启摄像头</span></button>
   <b class="divide"></b>
   <button id="help" title="操作说明 (?)"><i data-i="Keyboard"></i><span>操作说明</span></button>
@@ -218,5 +227,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=2.0.0"></script>
+<script src="/laparo-lab-play/app.js?v=2.0.1"></script>
 </body></html>

@@ -405,3 +405,33 @@ h1{padding:0 10px}
 #spectral,#jetCaption{grid-column:1/-1;width:100%;color:#a6c1c4;font-size:11px}
 #spectral{border-top:1px solid #45616c7a;padding-top:5px}
 @media(max-height:720px){#spectral,#jetCaption{display:none}}
+
+/* Anchor the first-visit cue to the play control, including icon-only layouts. */
+.demoEntry{position:relative;display:flex}
+.demoEntry:has(#demoTip:not([hidden])) #demo{background:#113e34;border-color:var(--mint);color:#b9ffed;box-shadow:0 0 0 4px #63ebc71c}
+#demoTip{--offset:46px;position:absolute;top:calc(100% + 55px);right:calc(50% - var(--offset));display:flex;align-items:center;border:1px solid #67eaca9c;background:#0b211ff7;border-radius:13px;box-shadow:0 8px 30px #0007;isolation:isolate}
+#demoFirst{height:auto;display:grid;text-align:left;justify-items:start;padding:10px 5px 11px 15px;gap:2px;border-radius:12px 0 0 12px}
+#demoFirst strong{font-size:16px;font-weight:650;color:var(--mint)}
+#demoFirst small{font-size:13px;color:#e0eeeb}
+#demoFirst svg{position:absolute;right:calc(var(--offset) - 10px);bottom:100%;width:44px;height:46px;stroke-width:3.3;color:var(--mint);filter:drop-shadow(0 2px 4px #0009)}
+#skipDemoTip{align-self:flex-start;width:34px;height:34px;padding:0;color:#b1ccc5}
+#skipDemoTip svg{width:16px;height:16px}
+@media(prefers-reduced-motion:no-preference){
+  #demoFirst svg{animation:demoPoint 1.45s ease-in-out 3}
+  @keyframes demoPoint{50%{transform:translateY(-5px)}}
+}
+@media(max-width:900px),(max-height:740px){
+  #demoNote{display:none}
+  #demoTip{--offset:34px;top:calc(100% + 38px)}
+  #demoFirst{padding:7px 2px 7px 12px}
+  #demoFirst strong{font-size:13px}
+  #demoFirst svg{width:30px;height:32px;right:calc(var(--offset) - 7px)}
+}
+
+@media(max-width:510px){
+  #demoTip{--offset:66px}
+  header:has(#demoTip:not([hidden])) + main #timer{top:78px}
+}
+@media(max-height:740px) and (min-width:821px) and (max-width:900px){
+  #demoTip{--offset:-32px}
+}
