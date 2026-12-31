@@ -543,3 +543,20 @@ h1{padding:0 10px}
 #planOptions a{overflow-wrap:anywhere}
 @media(max-width:720px){#planOptions a{min-height:34px}#previewPlan{font-size:12px;padding:0 3px;white-space:normal}}
 @media(max-width:365px){#planOptions .planMeta em{font-size:9px;margin-left:1px;padding:1px}.planMeta{font-size:11px}.planMeta i{width:11px;height:11px}#planOptions strong{font-size:14px}#songPack em{font-size:10px}}
+
+/* Mechanical activity remains visible on compact screens, including handover. */
+#monitor label,#bpm{white-space:nowrap}
+#monitor.arrested{color:#ffd29e;border-color:#c398645e}
+#monitor.arrested label svg path{d:path("M3 12H21")}
+#monitor.arrested #bpm{font:600 12px system-ui;letter-spacing:.1em}
+#monitor #rhythmNote{grid-column:1/-1;font:11px/1.35 system-ui;color:#f1cfaa}
+#monitor.arrested #slow,#monitor.arrested #flow:disabled{display:none}
+#phases .option small{margin-left:auto;font:11px system-ui;color:#90d7c5;white-space:nowrap}
+#phases .option small:is([data-state=arrest],[data-state=induce],[data-state=release]){color:#ffd29e}
+#phases .option:has(small){gap:8px}
+#phases .option:has(small) svg{margin-left:0;width:13px}
+@media(max-height:675px){
+  .practice #monitor label{display:flex}
+  .practice #monitor output{display:block}
+  #monitor #rhythmNote{display:none}
+}

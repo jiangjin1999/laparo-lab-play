@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e10">
 <title>Song-Lab · HOCM / SAM 联合修复</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.2.0">
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.3.0">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
@@ -55,9 +55,10 @@
   </section>
   <div class="hud" id="timer"><button id="challenge">模拟穿破</button><i data-i="Timer"></i><time>00:00</time></div>
   <section id="monitor" class="hud" hidden>
-    <label for="rate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-7 4 14 3-10 2 3h4"/></svg>模拟心率</label>
+    <label for="rate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-7 4 14 3-10 2 3h4"/></svg><span id="rhythm" aria-live="polite">模拟心率</span></label>
     <output id="bpm" for="rate"></output>
     <input aria-label="模拟心率" id="rate" type="range" min="45" max="120" step="1" value="72">
+    <small id="rhythmNote" hidden></small>
     <div><span id="cycle"></span><span id="phys"></span></div>
     <button id="slow" aria-pressed="false">慢放 × 0.25</button>
     <button id="flow" aria-pressed="false" title="相对流向示意，不代表真实流量">显示血流示意</button>
@@ -242,7 +243,7 @@
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
   <section id="focusCase" aria-label="联合修复">
-    <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>肥厚型梗阻性心肌病 · 46 阶段 · 从开胸到关胸</span></a>
+    <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>46 阶段 · 停搏减容与成形 · 复跳后评估 SAM</span></a>
     <button data-compare="hocm">方案对照</button><button id="atlasLink">同例 CT 与超声</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
   </section>
   <section id="caseProfiles" aria-label="病变对照"></section>
@@ -292,5 +293,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=2.2.0"></script>
+<script src="/laparo-lab-play/app.js?v=2.3.0"></script>
 </body></html>
