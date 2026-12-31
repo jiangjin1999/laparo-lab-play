@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" data-default-scene="coronary">
+<html lang="zh-CN" data-fallback-scene="coronary">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0e10">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
-<title>Laparo Lab · 心脏交互模拟</title>
-<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e10">
+<title>Song-Lab · HOCM / SAM 联合修复</title>
+<link rel="stylesheet" href="/laparo-lab-play/style.css?v=2.0.2">
 <link rel="icon" href="/laparo-lab-play/logo.svg">
 </head>
 <body>
 <header>
   <div class="brand"><img src="/laparo-lab-play/logo.svg" width="31" alt=""><strong>Song-<span>Lab</span></strong></div>
-  <h1><button id="scenes" aria-haspopup="dialog" title="病例库"><span>腹腔镜胆囊切除术</span><b>病例库</b><i data-i="ChevronDown"></i></button></h1>
+  <h1><button id="scenes" aria-haspopup="dialog" title="病例库"><span>HOCM / SAM 联合修复</span><b>病例库</b><i data-i="ChevronDown"></i></button></h1>
   <div class="spacer"></div>
   <label class="modeSelect">
     <i data-i="Keyboard"></i>
@@ -45,8 +45,8 @@
   <div class="shade"></div>
   <canvas id="overlay"></canvas>
   <section class="hud" id="phaseBox">
-    <button id="phase" title="选择阶段"><span id="phaseId">阶段 01 / 07</span><i data-i="ChevronDown"></i></button>
-    <h2 id="phaseName">暴露胆囊</h2>
+    <button id="phase" title="选择阶段"><span id="phaseId">阶段 01 / 46</span><i data-i="ChevronDown"></i></button>
+    <h2 id="phaseName">皮肤切开</h2>
     <div id="segments"></div>
   </section>
   <section id="reaction" class="hud" hidden>
@@ -178,8 +178,8 @@
   <div class="row"><h2>病例库</h2><button class="dismiss" title="关闭"><i data-i="X"></i></button></div>
   <section id="fullOps" aria-label="全程自由操作"></section>
   <section id="focusCase" aria-label="联合修复">
-    <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>46 阶段 · 自由切削、前叶重建、P2 成形与复跳负荷对照</span></a>
-    <button id="atlasLink">个体解剖</button><button id="hocmDemo">显露起演示</button></div>
+    <div><a id="hocmOp"><small>HOCM / SAM</small><strong>室间隔与二尖瓣联合修复 ↗</strong><span>肥厚型梗阻性心肌病 · 46 阶段 · 从开胸到关胸</span></a>
+    <button id="atlasLink">个体解剖</button><button id="hocmDemo" title="从开胸开始观看 46 个阶段">全程演示</button></div>
   </section>
   <section id="caseProfiles" aria-label="病变对照"></section>
   <nav id="variants" aria-label="病例系列"></nav>
@@ -227,5 +227,5 @@
   <div class="row actions"><button id="replay" class="soft">重看演示</button><button class="primary" id="restart">开始新练习</button></div>
 </dialog>
 <dialog id="fault"><h2>无法启动三维内镜</h2><p>请使用支持 WebGL 2 的桌面浏览器并开启硬件加速，然后刷新页面。</p></dialog>
-<script src="/laparo-lab-play/app.js?v=2.0.1"></script>
+<script src="/laparo-lab-play/app.js?v=2.0.2"></script>
 </body></html>
